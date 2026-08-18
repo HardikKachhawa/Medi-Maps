@@ -64,9 +64,6 @@ This seeds:
 - 11 location categories
 - 32 campus locations (migrated from prototype)
 - Routing graph (~100 nodes, ~130 edges)
-- Admin user (email: `admin@medimaps.edu`, password: `Admin@123456`)
-
-⚠️ **Change the admin password after first login!**
 
 ### 4. Run development servers
 
@@ -156,12 +153,3 @@ For production scale, migrate to Cloudinary or AWS S3 by updating `ImageService.
 | `block_k.jpg` (Block K — Staff Residence) missing from prototype | Block K seeded without photo. Upload via Admin dashboard. |
 
 ---
-
-## Admin Credentials (Default)
-
-| Field | Value |
-|-------|-------|
-| Email | `admin@medimaps.edu` |
-| Password | `Admin@123456` |
-
-**Change immediately after first login.**
