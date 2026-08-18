@@ -143,13 +143,3 @@ Response includes `route` (array of `{x,y}` waypoints), `distanceLabel`, `etaLab
 Currently images are stored on Render's persistent disk (1 GB, configured in `render.yaml`).
 
 For production scale, migrate to Cloudinary or AWS S3 by updating `ImageService.js`.
-
----
-
-## Known Data Issues
-
-| Issue | Status |
-|-------|--------|
-| `block_k.jpg` (Block K — Staff Residence) missing from prototype | Block K seeded without photo. Upload via Admin dashboard. |
-
----
