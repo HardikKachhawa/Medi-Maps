@@ -1,0 +1,18 @@
+{
+  "name": "medi-maps",
+  "version": "1.0.0",
+  "description": "Medi Maps — Campus Navigation Platform (Monorepo)",
+  "scripts": {
+    "dev:server": "cd server && npm run dev",
+    "dev:client": "cd client && npm run dev",
+    "seed": "cd server && npm run seed",
+    "build": "cd client && npm run build",
+    "test:client": "cd client && npm test",
+    "test:server": "cd server && npm test",
+    "test": "cd client && npm test && cd ../server && npm test",
+    "install:all": "cd server && npm install && cd ../client && npm install"
+  },
+  "keywords": ["campus", "navigation", "mern", "leaflet"],
+  "author": "",
+  "license": "ISC"
+}

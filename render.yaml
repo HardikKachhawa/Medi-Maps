@@ -1,0 +1,47 @@
+# Render deployment config for the Node.js server
+# Upload this as render.yaml in the root, or configure manually in the Render dashboard
+
+services:
+  - type: web
+    name: medi-maps-api
+    env: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: MONGODB_URI
+        sync: false  # Set this in Render dashboard (MongoDB Atlas connection string)
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: JWT_REFRESH_EXPIRES_IN
+        value: 30d
+      - key: CLIENT_URL
+        sync: false  # Set to your Vercel deployment URL
+      - key: ADMIN_EMAIL
+        sync: false  # Set securely in Render dashboard
+      - key: ADMIN_PASSWORD
+        sync: false  # Set securely in Render dashboard
+      - key: MAX_FILE_SIZE
+        value: "10485760"
+      - key: UPLOAD_PATH
+        value: ./uploads
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: CLOUDINARY_FOLDER
+        value: medimaps
+    disk:
+      name: uploads
+      mountPath: /opt/render/project/src/server/uploads
+      sizeGB: 1
